@@ -51,7 +51,7 @@ export const HOTELS: Record<HotelId, HotelConfig> = {
         amenitiesHeroImage: "/Erattupetta/erattupetta-gallery/RECEPTION/ABSM-50.webp",
         amenitiesHeroPosition: "50% 60%",
         aboutImage: "/Erattupetta/erattupetta-gallery/FACADE/ABSM-93.webp",
-        aboutHeroImage: "/Erattupetta/erattupetta-gallery/FACADE/ABSM-97.webp",
+        aboutHeroImage: "/Erattupetta/erattupetta-gallery/RECEPTION/ABSM-104.webp",
         aboutHeroImageMobile: "/Erattupetta/erattupetta-gallery/FACADE/ABSM-99.webp",
         aboutHeroPosition: "center 40%",
         aboutHeroPositionMobile: "center center",
