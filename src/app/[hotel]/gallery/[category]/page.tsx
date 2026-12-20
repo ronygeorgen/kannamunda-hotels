@@ -141,7 +141,7 @@ export default function RoomCategoryPage() {
     };
 
     return (
-        <div className="min-h-screen bg-cream-dark text-ink">
+        <div className="min-h-screen bg-white text-ink">
             <section className="container max-w-7xl mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-28 sm:pb-16">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                     {/* Left — image stack */}
@@ -220,7 +220,7 @@ export default function RoomCategoryPage() {
                                             setLightboxIndex(i);
                                         }}
                                         className={cn(
-                                            "relative aspect-[4/3] overflow-hidden cursor-pointer ring-offset-2 ring-offset-gray-50 transition-all",
+                                            "relative aspect-[4/3] overflow-hidden cursor-pointer ring-offset-2 ring-offset-white transition-all",
                                             activeThumb === i
                                                 ? "ring-2 ring-primary"
                                                 : "opacity-80 hover:opacity-100"
@@ -334,7 +334,7 @@ export default function RoomCategoryPage() {
             </section>
 
             {/* Mobile sticky book */}
-            <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 p-4 bg-gradient-to-t from-gray-50 via-gray-50/95 to-transparent">
+            <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 p-4 bg-gradient-to-t from-white via-white/95 to-transparent">
                 <button
                     type="button"
                     onClick={() => openBook()}

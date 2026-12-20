@@ -19,7 +19,7 @@ export function Footer() {
     const isBakery = pathname.startsWith("/bakery");
     const isMainOrContact = !isHotel && !isFinance && !isBakery; // covers "/" and "/contact"
     return (
-        <footer className="content-text bg-cream-dark text-ink border-t border-cream-deep relative z-10">
+        <footer className="content-text bg-[#F8F6F4] text-ink border-t border-cream-deep relative z-10">
             {/* Top decorative border */}
             <div className="h-[3px] bg-gradient-to-r from-transparent via-maroon/40 to-transparent" />
 

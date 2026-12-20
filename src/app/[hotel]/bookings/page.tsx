@@ -152,7 +152,7 @@ export default function BookingPage() {
             </section>
 
             {/* ── Booking Form Section ── */}
-            <section className="py-20 md:py-32 bg-cream-dark">
+            <section className="py-20 md:py-32 bg-white">
                 <div className="container px-6 max-w-4xl mx-auto">
                     <Reveal className="text-center mb-16">
                         <h2 className="text-3xl md:text-4xl font-serif text-ink mb-4">Confirm Your Reservation</h2>

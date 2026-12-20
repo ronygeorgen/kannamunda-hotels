@@ -168,7 +168,7 @@ export default function GalleryPage() {
     }, [hotel.id, storageKey]);
 
     return (
-        <div className="min-h-screen bg-cream-dark text-ink">
+        <div className="min-h-screen bg-white text-ink">
             {/* ── Parallax Hero ── */}
             <section ref={containerRef} className="relative h-[70vh] md:h-screen flex items-end overflow-hidden">
                 <motion.div style={{ y }} className="absolute inset-0 w-full h-full z-0">
@@ -338,7 +338,7 @@ export default function GalleryPage() {
             </div>
 
             {/* ── Gallery Grid ── */}
-            <section ref={gridRef} className="bg-cream-dark pt-10 md:pt-14 pb-16 md:pb-20">
+            <section ref={gridRef} className="bg-white pt-10 md:pt-14 pb-16 md:pb-20">
                 <div className="container px-4 max-w-7xl mx-auto">
                     <div className="space-y-16">
                     {activeSection !== "all" && (
