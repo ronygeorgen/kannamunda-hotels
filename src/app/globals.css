@@ -9,7 +9,7 @@
   --font-sans: var(--font-nunito), 'Nunito', 'Jost', sans-serif;
 
   /* ── Brand palette: warm whites + medium maroon ── */
-  --color-cream: #FBF8F3;        /* main page background (warm off-white) */
+  --color-cream: #FFFFFF;        /* main page background (pure white) */
   --color-cream-dark: #F4EEE5;   /* alternate section background */
   --color-cream-deep: #EBE2D6;   /* borders / subtle panels */
   --color-maroon: #8B3A4A;       /* medium maroon (primary) */
@@ -56,7 +56,7 @@
 }
 
 :root {
-  --background: #FBF8F3;
+  --background: #FFFFFF;
   --foreground: #3A3033;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
