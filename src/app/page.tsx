@@ -458,7 +458,7 @@ export default function GroupLandingPage() {
       {/* ══════════════════════════════
           STATS STRIP
       ══════════════════════════════ */}
-      <section className="bg-maroon-light py-16 border-y border-cream-deep">
+      <section className="bg-maroon py-16 border-y border-maroon-dark/20">
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
@@ -474,10 +474,10 @@ export default function GroupLandingPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
               >
-                <p className="text-4xl md:text-5xl font-serif font-semibold text-maroon-dark mb-2">
+                <p className="text-4xl md:text-5xl font-serif font-semibold text-white mb-2">
                   <Counter target={stat.value} suffix={stat.suffix} />
                 </p>
-                <p className="text-ink/70 text-xs font-bold tracking-[0.2em] uppercase">{stat.label}</p>
+                <p className="text-white/80 text-xs font-bold tracking-[0.2em] uppercase">{stat.label}</p>
               </motion.div>
             ))}
           </div>

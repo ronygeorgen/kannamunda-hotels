@@ -308,21 +308,21 @@ export default function RoomCategoryPage() {
                         </Reveal>
 
                         <Reveal>
-                            <div className="bg-maroon-light text-ink border border-maroon/15 rounded-xl p-6 md:p-7 relative overflow-hidden">
-                                <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-primary/20 blur-2xl pointer-events-none" />
-                                <p className="text-[12px] uppercase tracking-[0.3em] text-maroon font-bold mb-2 relative">
+                            <div className="bg-maroon text-white rounded-xl p-6 md:p-7 relative overflow-hidden">
+                                <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+                                <p className="text-[12px] uppercase tracking-[0.3em] text-white/80 font-bold mb-2 relative">
                                     Ready to reserve
                                 </p>
                                 <h3 className="font-serif text-2xl md:text-3xl mb-3 relative">
                                     Book the {info.title}
                                 </h3>
-                                <p className="text-ink/75 text-sm font-light mb-6 relative max-w-sm">
+                                <p className="text-white/85 text-sm font-light mb-6 relative max-w-sm">
                                     Enquire on WhatsApp with your dates — we&apos;ll confirm availability quickly.
                                 </p>
                                 <button
                                     type="button"
                                     onClick={() => openBook()}
-                                    className="relative inline-flex items-center gap-2 bg-primary hover:bg-maroon-dark text-white rounded-md px-6 py-3 text-[12px] font-bold uppercase tracking-widest transition-colors cursor-pointer"
+                                    className="relative inline-flex items-center gap-2 bg-white hover:bg-cream-dark text-primary rounded-md px-6 py-3 text-[12px] font-bold uppercase tracking-widest transition-colors cursor-pointer"
                                 >
                                     <ShoppingBag size={14} />
                                     Book This Room

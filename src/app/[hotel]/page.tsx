@@ -26,15 +26,15 @@ const AmenitiesShowcase = ({ amenities, href }: { amenities: typeof baseAmenitie
     <div className="grid lg:grid-cols-12 gap-14 lg:gap-16 items-center">
         {/* Intro */}
         <Reveal className="lg:col-span-5 text-center lg:text-left">
-            <p className="text-primary uppercase tracking-[0.25em] text-xs font-bold mb-3">Our Commitments</p>
-            <h2 className="text-4xl md:text-5xl font-serif text-ink leading-tight">Signatures of Comfort</h2>
-            <div className="h-[2px] w-16 bg-primary mt-6 mb-8 mx-auto lg:mx-0" />
-            <p className="text-ink/75 text-lg leading-relaxed mb-10 max-w-md mx-auto lg:mx-0">
+            <p className="text-white/80 uppercase tracking-[0.25em] text-xs font-bold mb-3">Our Commitments</p>
+            <h2 className="text-4xl md:text-5xl font-serif text-white leading-tight">Signatures of Comfort</h2>
+            <div className="h-[2px] w-16 bg-white/50 mt-6 mb-8 mx-auto lg:mx-0" />
+            <p className="text-white/85 text-lg leading-relaxed mb-10 max-w-md mx-auto lg:mx-0">
                 Thoughtful essentials, ready the moment you arrive, so all that&apos;s left to do is unwind.
             </p>
             <Link
                 href={href}
-                className="group inline-flex items-center gap-3 rounded-full bg-primary text-white px-7 py-3.5 text-sm font-bold tracking-wide shadow-lg shadow-primary/20 hover:bg-maroon-dark transition-colors duration-300"
+                className="group inline-flex items-center gap-3 rounded-full bg-white text-primary px-7 py-3.5 text-sm font-bold tracking-wide shadow-lg shadow-black/15 hover:bg-cream-dark transition-colors duration-300"
             >
                 Explore all amenities
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -56,7 +56,7 @@ const AmenitiesShowcase = ({ amenities, href }: { amenities: typeof baseAmenitie
                         className={`group relative overflow-hidden rounded-2xl bg-white border border-maroon/10 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-[box-shadow,transform] duration-500 ${isWide ? "sm:col-span-2 sm:flex sm:items-center sm:gap-6" : ""}`}
                     >
                         {/* Maroon fill that sweeps up on hover */}
-                        <span className="absolute inset-0 bg-primary origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out" />
+                        <span className="absolute inset-0 bg-maroon-dark origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out" />
 
                         <div className={`relative flex items-start justify-between shrink-0 ${isWide ? "mb-6 sm:mb-0" : "mb-6"}`}>
                             <span className="w-14 h-14 rounded-xl bg-maroon-light text-primary flex items-center justify-center group-hover:bg-white/15 group-hover:text-white transition-colors duration-500">
@@ -400,7 +400,7 @@ export default function HotelHomePage() {
             </section>
 
             {/* ───── AMENITIES ───── */}
-            <section className="bg-maroon-light py-24 md:py-32 border-t border-cream-deep overflow-hidden">
+            <section className="bg-maroon py-24 md:py-32 overflow-hidden">
                 <div className="container px-6 mx-auto max-w-7xl">
                     <AmenitiesShowcase amenities={amenities} href={`${hotel.basePath}/amenities`} />
                 </div>

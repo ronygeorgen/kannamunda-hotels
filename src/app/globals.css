@@ -14,7 +14,7 @@
   --color-cream-deep: #EBE2D6;   /* borders / subtle panels */
   --color-maroon: #8B3A4A;       /* medium maroon (primary) */
   --color-maroon-dark: #6F2C3A;  /* hover / deeper accent */
-  --color-maroon-light: #E8C8CE; /* blush tint */
+  --color-maroon-light: #DDB3BB; /* blush tint */
   --color-ink: #3A3033;          /* warm dark text */
   --font-mono: var(--font-geist-mono);
   --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;

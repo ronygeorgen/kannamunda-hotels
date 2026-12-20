@@ -35,28 +35,28 @@ export function GoogleReviewsSection() {
     }
 
     return (
-        <section className="content-text bg-maroon-light py-20 md:py-28 border-t border-maroon/10">
+        <section className="content-text bg-maroon py-20 md:py-28">
             <div className="container px-6 max-w-7xl mx-auto">
                 <RevealGroup className="text-center mb-14 md:mb-16">
                     <motion.p
                         variants={fadeUp}
-                        className="text-primary uppercase tracking-[0.25em] text-[12px] md:text-xs font-bold mb-3"
+                        className="text-white/80 uppercase tracking-[0.25em] text-[12px] md:text-xs font-bold mb-3"
                     >
                         What Our Guests Say
                     </motion.p>
                     <motion.h2
                         variants={fadeUp}
-                        className="text-4xl md:text-5xl font-serif text-ink mb-4"
+                        className="text-4xl md:text-5xl font-serif text-white mb-4"
                     >
                         Guest Reviews
                     </motion.h2>
                     <motion.div
                         variants={lineWipe}
-                        className="h-[2px] w-16 bg-primary mx-auto mb-6"
+                        className="h-[2px] w-16 bg-white/50 mx-auto mb-6"
                     />
                     <motion.p
                         variants={fadeUp}
-                        className="text-gray-500 text-base md:text-lg font-light max-w-2xl mx-auto leading-relaxed"
+                        className="text-white/85 text-base md:text-lg font-light max-w-2xl mx-auto leading-relaxed"
                     >
                         Hear from travellers who have experienced the warmth and comfort of Kannamundayil Residency.
                     </motion.p>
@@ -109,7 +109,7 @@ export function GoogleReviewsSection() {
                     >
                         <Button
                             size="lg"
-                            className="bg-primary hover:bg-primary/90 text-white rounded-full h-14 px-10 md:px-14 text-xs md:text-sm tracking-widest uppercase shadow-lg hover:shadow-xl transition-all duration-300 group"
+                            className="bg-white hover:bg-cream-dark text-primary rounded-full h-14 px-10 md:px-14 text-xs md:text-sm tracking-widest uppercase shadow-lg hover:shadow-xl transition-all duration-300 group"
                         >
                             Write a Review on Google
                             <ExternalLink className="ml-2 w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
