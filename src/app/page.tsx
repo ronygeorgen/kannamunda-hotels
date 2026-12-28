@@ -104,7 +104,7 @@ function Counter({ target, suffix = "" }: { target: number; suffix?: string }) {
 
   return (
     <span ref={ref}>
-      {count}
+      {count.toLocaleString("en-IN")}
       {suffix}
     </span>
   );
@@ -555,7 +555,7 @@ export default function GroupLandingPage() {
             {[
               { value: 20, suffix: "+", label: "Years of Legacy" },
               { value: 2, suffix: "", label: "Hotel Properties" },
-              { value: 1000, suffix: "+", label: "Happy Guests" },
+              { value: 10000, suffix: "+", label: "Happy Guests" },
               { value: 3, suffix: "", label: "Business Verticals" },
             ].map((stat, i) => (
               <motion.div
