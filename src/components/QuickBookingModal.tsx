@@ -4,6 +4,8 @@ import { X, Calendar, User, Users, Phone, Mail, FileText, CheckCircle2, XCircle 
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "./ui/button";
 import { getRoomOptions } from "@/lib/galleryData";
+import { getRoomRate, nightsBetween, priceSummaryText } from "@/lib/roomRates";
+import { BookingPriceSummary } from "./BookingPriceSummary";
 
 interface QuickBookingModalProps {
     isOpen: boolean;
@@ -28,6 +30,9 @@ export function QuickBookingModal({ isOpen, onClose, initialRoom = "", hotelName
         notes: "",
         location: hotelName
     });
+    const rate = getRoomRate(hotelId, formData.room);
+    const nights = nightsBetween(formData.checkIn, formData.checkOut);
+    const priceEstimate = priceSummaryText(rate, nights);
     const [countdown, setCountdown] = useState(0);
     const [waMsg, setWaMsg] = useState("");
 
@@ -54,7 +59,7 @@ export function QuickBookingModal({ isOpen, onClose, initialRoom = "", hotelName
             const response = await fetch('/api/booking', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({ ...formData, priceEstimate }),
             });
 
             if (response.ok) {
@@ -67,6 +72,7 @@ export function QuickBookingModal({ isOpen, onClose, initialRoom = "", hotelName
                     `*Check-in:* ${formData.checkIn}`,
                     `*Check-out:* ${formData.checkOut}`,
                     `*Room:* ${formData.room || "Not specified"}`,
+                    priceEstimate ? `*Price:* ${priceEstimate}` : "",
                 ].filter(Boolean).join("\n");
 
                 setWaMsg(msg);
@@ -132,7 +138,10 @@ export function QuickBookingModal({ isOpen, onClose, initialRoom = "", hotelName
                                         <label className={labelClasses}>Check In</label>
                                         <div className="relative">
                                             <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4 opacity-50" />
-                                            <input type="date" required min={today} value={formData.checkIn} className={`${inputClasses} pl-11`} onChange={(e) => setFormData({ ...formData, checkIn: e.target.value })} />
+                                            <input type="date" required min={today} value={formData.checkIn} className={`${inputClasses} pl-11`} onChange={(e) => {
+                                                const checkIn = e.target.value;
+                                                setFormData((prev) => ({ ...prev, checkIn, checkOut: prev.checkOut && prev.checkOut <= checkIn ? "" : prev.checkOut }));
+                                            }} />
                                         </div>
                                     </div>
                                     <div className="space-y-1">
@@ -171,6 +180,8 @@ export function QuickBookingModal({ isOpen, onClose, initialRoom = "", hotelName
                                         </div>
                                     </div>
                                 </div>
+
+                                <BookingPriceSummary rate={rate} nights={nights} />
 
                                 <div className="grid md:grid-cols-2 gap-6">
                                     <div className="space-y-1">

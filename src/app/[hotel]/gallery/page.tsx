@@ -17,6 +17,7 @@ import { PageCTA } from "@/components/PageCTA";
 import { GalleryLightbox } from "@/components/GalleryLightbox";
 import { QuickBookingModal } from "@/components/QuickBookingModal";
 import { cn } from "@/lib/utils";
+import { formatINR, getRoomRate } from "@/lib/roomRates";
 import {
     getGallerySections,
     flattenGalleryImages,
@@ -168,7 +169,7 @@ export default function GalleryPage() {
     }, [hotel.id, storageKey]);
 
     return (
-        <div className="min-h-screen bg-white text-ink">
+        <div className="min-h-screen bg-cream-dark text-ink">
             {/* ── Parallax Hero ── */}
             <section ref={containerRef} className="relative h-[70vh] md:h-screen flex items-end overflow-hidden">
                 <motion.div style={{ y }} className="absolute inset-0 w-full h-full z-0">
@@ -338,7 +339,7 @@ export default function GalleryPage() {
             </div>
 
             {/* ── Gallery Grid ── */}
-            <section ref={gridRef} className="bg-white pt-10 md:pt-14 pb-16 md:pb-20">
+            <section ref={gridRef} className="bg-cream-dark pt-10 md:pt-14 pb-16 md:pb-20">
                 <div className="container px-4 max-w-7xl mx-auto">
                     <div className="space-y-16">
                     {activeSection !== "all" && (
@@ -363,6 +364,7 @@ export default function GalleryPage() {
                         const isExpanded = expandedSections.includes(section.id);
                         const shownImages = isExpanded ? section.images : section.images.slice(0, INITIAL_VISIBLE);
                         const hiddenCount = section.images.length - INITIAL_VISIBLE;
+                        const sectionRate = getRoomRate(hotel.id, section.images.find((i) => i.category)?.category);
                         return (
                         <div key={section.id} id={`gallery-section-${section.id}`}>
                             {activeSection === "all" && (
@@ -372,6 +374,12 @@ export default function GalleryPage() {
                                             {section.images.some((i) => i.category) ? "Room Category" : "Space"}
                                         </p>
                                         <h2 className="text-2xl md:text-3xl font-serif text-ink">{section.label}</h2>
+                                        {sectionRate !== null && (
+                                            <p className="mt-1.5 text-ink/80 text-sm md:text-base">
+                                                <span className="font-semibold text-primary text-lg md:text-xl">{formatINR(sectionRate)}</span>
+                                                <span className="text-gray-500"> + GST / night</span>
+                                            </p>
+                                        )}
                                         <div className="h-[2px] w-12 bg-primary mt-3" />
                                     </div>
                                     <span className="text-xs text-gray-400 tracking-widest uppercase">
@@ -439,6 +447,17 @@ export default function GalleryPage() {
                                                 )}
                                             </div>
                                         </div>
+
+                                        {(() => {
+                                            const rate = getRoomRate(hotel.id, img.category);
+                                            if (rate === null) return null;
+                                            return (
+                                                <span className="absolute top-3 left-3 z-20 pointer-events-none inline-flex items-baseline gap-1 rounded-full bg-white/95 px-3 py-1.5 shadow-md transition-opacity duration-500 lg:opacity-0 lg:group-hover:opacity-100">
+                                                    <span className="text-sm font-bold text-primary">{formatINR(rate)}</span>
+                                                    <span className="text-[11px] text-gray-600">+ GST / night</span>
+                                                </span>
+                                            );
+                                        })()}
 
                                         <div className="absolute top-3 right-3 w-7 h-7 border-t-2 border-r-2 border-white/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                                         <div className="absolute bottom-3 left-3 w-7 h-7 border-b-2 border-l-2 border-white/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost, Montserrat, Nunito } from "next/font/google";
+import { Cormorant_Garamond, Jost, Montserrat, Nunito, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { GoogleReviewsSection } from "@/components/GoogleReviewsSection";
+import { IntroSplash } from "@/components/IntroSplash";
+import { introDecisionScript } from "@/lib/intro";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -31,7 +33,16 @@ const nunito = Nunito({
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  weight: ["600", "700", "800", "900"],
+  display: "swap",
+});
+
+// Hotel home page hero headings only
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -49,11 +60,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* Decides before the page paints whether the home intro plays on this load */}
+        <script dangerouslySetInnerHTML={{ __html: introDecisionScript() }} />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: ".intro-skip [data-intro-splash]{display:none!important}.intro-skip [data-nav-logo]{opacity:1!important}",
+          }}
+        />
+      </head>
       <body
-        className={`${cormorant.variable} ${jost.variable} ${montserrat.variable} ${nunito.variable} antialiased min-h-screen flex flex-col bg-background text-[17px]`}
+        className={`${cormorant.variable} ${jost.variable} ${montserrat.variable} ${playfair.variable} ${nunito.variable} antialiased min-h-screen flex flex-col bg-background text-[17px]`}
         style={{ fontFamily: "var(--font-nunito), 'Nunito', sans-serif" }}
       >
+        <IntroSplash />
         <Navbar />
         <main className="flex-grow min-h-screen bg-cream">
           {children}

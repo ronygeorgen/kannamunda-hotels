@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, Building2, Landmark, UtensilsCrossed, ChevronDown, MapPin } from "lucide-react";
 import { HOTELS } from "@/lib/hotelData";
+import { useIntroDone } from "@/components/IntroSplash";
 
 // ──────────────────────────────────────────────────────────────────
 //  Data
@@ -59,7 +60,7 @@ const businesses = [
     borderColor: "border-amber-600",
     badgeStyle: "bg-amber-600 text-white",
     link: "/finance",
-    img: "/landing-page/Finance/Finance-gold-demo.webp",
+    img: "/landing-page/Finance/gold-loan-erattupetta-branch.webp",
     children: null,
   },
   {
@@ -74,7 +75,7 @@ const businesses = [
     borderColor: "border-orange-600",
     badgeStyle: "bg-orange-600 text-white",
     link: "/bakery",
-    img: "/landing-page/Bakery/Bakery-demo.webp",
+    img: "/BAKERY/ABSM-101.webp",
     children: null,
   },
 ];
@@ -270,30 +271,69 @@ export default function GroupLandingPage() {
   });
   const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  // Hero text waits until the intro screen lifts
+  const introDone = useIntroDone();
 
   const [activeHero, setActiveHero] = useState(0);
   const [showHotelOptions, setShowHotelOptions] = useState(false);
 
-  /** Auto-cycle hero background among demos */
+  /** Hero slideshow: building + 4 rooms per hotel, then the ventures (the Explore button opens each one) */
+  const erattupetta = {
+    label: "Featured Property",
+    title: "Kannamundayil Residency, Erattupetta",
+    desc: "A family-run tourist home in the heart of Erattupetta, blending modern comfort with the warmth and hospitality of Kerala.",
+    href: HOTELS.erattupetta.basePath,
+    cta: "Explore Property",
+  };
+  const poonjar = {
+    label: "Featured Property",
+    title: "Kannamundayil Residency, Poonjar",
+    desc: "Bright, spacious rooms looking out over Poonjar's green hills, where calm surroundings meet true Kerala hospitality.",
+    href: HOTELS.poonjar.basePath,
+    cta: "Explore Property",
+  };
   const heroBgs = [
-    { src: HOTELS.erattupetta.heroImage, srcMobile: HOTELS.erattupetta.heroImageMobile, position: HOTELS.erattupetta.heroPosition, positionMobile: HOTELS.erattupetta.heroPositionMobile },
-    { src: HOTELS.poonjar.heroImage, srcMobile: HOTELS.poonjar.heroImageMobile, position: HOTELS.poonjar.heroPosition, positionMobile: HOTELS.poonjar.heroPositionMobile },
-    { src: "/landing-page/Finance/Finance-gold-demo.webp", srcMobile: "/landing-page/Finance/Finance-gold-demo.webp", position: "center", positionMobile: "center" },
-    { src: "/landing-page/Bakery/Bakery-demo.webp", srcMobile: "/landing-page/Bakery/Bakery-demo.webp", position: "center", positionMobile: "center" },
+    { ...erattupetta, src: HOTELS.erattupetta.heroImage, srcMobile: HOTELS.erattupetta.heroImageMobile, position: HOTELS.erattupetta.heroPosition, positionMobile: HOTELS.erattupetta.heroPositionMobile },
+    { ...erattupetta, src: "/Erattupetta/erattupetta-executive-room/ABSM-15.webp", srcMobile: "/Erattupetta/erattupetta-executive-room/ABSM-15.webp", position: "center 60%", positionMobile: "45% center" },
+    { ...erattupetta, src: "/Erattupetta/erattupetta-deluxe-room/ROOM2/ABSM-10.webp", srcMobile: "/Erattupetta/erattupetta-deluxe-room/ROOM2/ABSM-10.webp", position: "center 60%", positionMobile: "70% center" },
+    { ...erattupetta, src: "/Erattupetta/erattupetta-deluxe-room/ROOM4/ABSM-23.webp", srcMobile: "/Erattupetta/erattupetta-deluxe-room/ROOM4/ABSM-23.webp", position: "center 60%", positionMobile: "50% center" },
+    { ...erattupetta, src: "/Erattupetta/erattupetta-deluxe-room/ROOM5/ABSM-27.webp", srcMobile: "/Erattupetta/erattupetta-deluxe-room/ROOM5/ABSM-27.webp", position: "center 60%", positionMobile: "45% center" },
+    { ...poonjar, src: HOTELS.poonjar.heroImage, srcMobile: HOTELS.poonjar.heroImageMobile, position: HOTELS.poonjar.heroPosition, positionMobile: HOTELS.poonjar.heroPositionMobile },
+    { ...poonjar, src: "/Poonjar/poonjar-deluxe-room/ROOM1/ABSM-87.webp", srcMobile: "/Poonjar/poonjar-deluxe-room/ROOM1/ABSM-87.webp", position: "center 60%", positionMobile: "60% center" },
+    { ...poonjar, src: "/Poonjar/poonjar-standard-room/ROOM2/ABSM-79.webp", srcMobile: "/Poonjar/poonjar-standard-room/ROOM2/ABSM-79.webp", position: "center 55%", positionMobile: "35% center" },
+    { ...poonjar, src: "/Poonjar/poonjar-non-ac-double-room/ROOM3/ABSM-55.webp", srcMobile: "/Poonjar/poonjar-non-ac-double-room/ROOM3/ABSM-55.webp", position: "center 60%", positionMobile: "45% center" },
+    { ...poonjar, src: "/Poonjar/poonjar-non-ac-double-room/ROOM4/ABSM-60.webp", srcMobile: "/Poonjar/poonjar-non-ac-double-room/ROOM4/ABSM-60.webp", position: "center 60%", positionMobile: "70% center" },
+    { label: "Our Ventures", title: "Kannamundayil Gold Loan", desc: businesses[1].description, href: "/finance", cta: "Explore", src: "/landing-page/Finance/gold-loan-office-reception.webp", srcMobile: "/landing-page/Finance/gold-loan-office-reception.webp", position: "center", positionMobile: "92% center" },
+    { label: "Our Ventures", title: "Kannamundayil Bakes", desc: businesses[2].description, href: "/bakery", cta: "Explore", src: "/BAKERY/ABSM-102.webp", srcMobile: "/BAKERY/ABSM-102.webp", position: "center", positionMobile: "60% center" },
   ];
+  const slide = heroBgs[activeHero];
 
+  // Auto-advance; restarts whenever the slide changes, so a manual skip gets the full 5s.
+  // It waits for the intro screen to lift, so visitors always start on the first photo.
   useEffect(() => {
-    const t = setInterval(() => setActiveHero((p) => (p + 1) % heroBgs.length), 5000);
+    if (!introDone) return;
+    const t = setTimeout(() => setActiveHero((p) => (p + 1) % heroBgs.length), 5000);
+    return () => clearTimeout(t);
+  }, [activeHero, heroBgs.length, introDone]);
 
-    // Close dropdown on click outside
+  // Close dropdown on click outside
+  useEffect(() => {
     const handleClickOutside = () => setShowHotelOptions(false);
     window.addEventListener("click", handleClickOutside);
-
-    return () => {
-      clearInterval(t);
-      window.removeEventListener("click", handleClickOutside);
-    };
+    return () => window.removeEventListener("click", handleClickOutside);
   }, []);
+
+  /** Tap the left / right side of the hero to skip — shows a YouTube-style flash */
+  const [skipFlash, setSkipFlash] = useState<{ side: "left" | "right"; id: number } | null>(null);
+  const skip = (side: "left" | "right") => {
+    setActiveHero((p) => (p + (side === "right" ? 1 : -1) + heroBgs.length) % heroBgs.length);
+    setSkipFlash({ side, id: Date.now() });
+  };
+  useEffect(() => {
+    if (!skipFlash) return;
+    const t = setTimeout(() => setSkipFlash(null), 750);
+    return () => clearTimeout(t);
+  }, [skipFlash]);
 
   return (
     <div className="flex flex-col min-h-screen bg-cream text-ink overflow-x-hidden">
@@ -302,10 +342,10 @@ export default function GroupLandingPage() {
       ══════════════════════════════ */}
       <section
         ref={heroRef}
-        className="relative h-screen flex flex-col items-center justify-center overflow-hidden"
+        className="relative h-svh min-h-[640px] flex flex-col overflow-hidden bg-[#2a2124]"
       >
-        {/* Animated background slideshow */}
-        <AnimatePresence mode="sync">
+        {/* Animated background slideshow — the first photo is shown instantly; later slides cross-fade */}
+        <AnimatePresence mode="sync" initial={false}>
           <motion.div
             key={activeHero}
             initial={{ opacity: 0, scale: 1.08 }}
@@ -341,9 +381,10 @@ export default function GroupLandingPage() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Multi-layer overlay */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/60 via-black/35 to-black/55" />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-black/50 to-transparent" />
+        {/* Shade — same as the hotel page heroes */}
+        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/85 via-black/25 to-black/40" />
+        <div className="absolute inset-0 z-[1] hidden md:block bg-gradient-to-r from-black/60 via-black/10 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 z-[1] h-3/4 md:hidden bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
 
         {/* Animated grain texture */}
         <div
@@ -354,104 +395,154 @@ export default function GroupLandingPage() {
           }}
         />
 
+        {/* Invisible left / right tap zones (under the text, which lets clicks pass through) */}
+        {(["left", "right"] as const).map((side) => (
+          <button
+            key={side}
+            type="button"
+            aria-label={side === "left" ? "Previous slide" : "Next slide"}
+            onClick={() => skip(side)}
+            className={`absolute top-0 bottom-0 z-[5] w-1/4 md:w-1/5 cursor-pointer focus:outline-none ${side === "left" ? "left-0" : "right-0"}`}
+          />
+        ))}
+
+        {/* YouTube-style skip flash */}
+        <AnimatePresence>
+          {skipFlash && (
+            <motion.div
+              key={skipFlash.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className={`absolute top-0 bottom-0 z-[6] w-[38%] md:w-[30%] pointer-events-none flex items-center justify-center bg-white/15 ${skipFlash.side === "left" ? "left-0 rounded-r-[50%]" : "right-0 rounded-l-[50%]"}`}
+            >
+              <div className={`flex items-center gap-0.5 ${skipFlash.side === "left" ? "flex-row-reverse" : ""}`}>
+                {[0, 1, 2].map((i) => (
+                  <motion.span
+                    key={i}
+                    initial={{ opacity: 0.2 }}
+                    animate={{ opacity: [0.2, 1, 0.2] }}
+                    transition={{ duration: 0.45, delay: i * 0.12 }}
+                    className={`block w-0 h-0 border-y-[9px] border-y-transparent ${skipFlash.side === "left" ? "border-r-[14px] border-r-white" : "border-l-[14px] border-l-white"}`}
+                  />
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* Content */}
         <motion.div
           style={{ opacity: heroOpacity }}
-          className="relative z-10 flex flex-col items-center text-center px-6 max-w-6xl mx-auto pt-20"
+          className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 max-w-6xl mx-auto pt-24 pointer-events-none"
         >
           {/* Pre-title */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={introDone ? { opacity: 1, y: 0 } : undefined}
             transition={{ delay: 0.3, duration: 0.8 }}
             className="flex items-center gap-2 md:gap-3 mb-4 md:mb-6"
           >
-            <div className="h-px w-8 md:w-12 bg-white/30" />
-            <span className="text-white/70 text-[13px] md:text-[13px] tracking-[0.3em] md:tracking-[0.5em] uppercase font-bold text-nowrap">
+            <div className="h-px w-8 md:w-12 bg-white/70" />
+            <span className="text-white text-[13px] md:text-[13px] tracking-[0.3em] md:tracking-[0.5em] uppercase font-bold text-nowrap [text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">
               Welcome to the
             </span>
-            <div className="h-px w-8 md:w-12 bg-white/30" />
+            <div className="h-px w-8 md:w-12 bg-white/70" />
           </motion.div>
 
           {/* Main heading */}
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={introDone ? { opacity: 1, y: 0 } : undefined}
             transition={{ delay: 0.5, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-montserrat font-black uppercase text-white leading-tight md:leading-[0.85] mb-4 md:mb-6 drop-shadow-2xl tracking-tighter"
+            className="text-3xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-montserrat font-extrabold uppercase text-white leading-tight md:leading-[0.95] mb-4 md:mb-6 tracking-[0.06em] md:tracking-[0.1em] pl-[0.06em] md:pl-[0.1em] [text-shadow:0_4px_24px_rgba(0,0,0,0.55)]"
           >
             Kannamundayil
           </motion.h1>
 
           <motion.div
             initial={{ width: 0 }}
-            animate={{ width: "3rem" }}
+            animate={introDone ? { width: "3rem" } : undefined}
             transition={{ delay: 1, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="h-[2px] md:h-[3px] bg-[#8B3A4A] mb-4 md:mb-6"
           />
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={introDone ? { opacity: 1, y: 0 } : undefined}
             transition={{ delay: 0.8, duration: 0.8 }}
-            className="text-white/60 text-xs md:text-lg tracking-[0.3em] md:tracking-[0.8em] uppercase font-medium max-w-2xl leading-relaxed mb-10 md:mb-14"
+            className="text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.6)] text-xs md:text-lg tracking-[0.3em] md:tracking-[0.8em] uppercase font-medium max-w-2xl leading-relaxed"
           >
             Group of Companies
           </motion.p>
 
-          {/* Pill badges */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
-            className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-10 md:mb-14"
-          >
-            {[
-              { label: "Hotels", color: "bg-[#8B3A4A]" },
-              { label: "Gold Loan", color: "bg-amber-700" },
-              { label: "Bakery", color: "bg-orange-700" },
-            ].map((b) => (
-              <span
-                key={b.label}
-                className={`${b.color} text-white text-[12px] md:text-[12px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-bold px-3 md:px-5 py-1.5 md:py-2 rounded-full border border-white/10 shadow-lg`}
-              >
-                {b.label}
-              </span>
-            ))}
-          </motion.div>
-
-          {/* Slideshow dots */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.4 }}
-            className="flex gap-2"
-          >
-            {heroBgs.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveHero(i)}
-                className={`h-1.5 rounded-full transition-all duration-500 ${activeHero === i ? "w-8 bg-white" : "w-1.5 bg-white/30"
-                  }`}
-              />
-            ))}
-          </motion.div>
         </motion.div>
 
-        {/* Scroll indicator */}
+        {/* Featured strip — changes with each slide */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={introDone ? { opacity: 1, y: 0 } : undefined}
+          transition={{ delay: 1.6, duration: 0.8 }}
+          style={{ opacity: heroOpacity }}
+          className="relative z-10 w-full pointer-events-none"
+        >
+          <div className="container mx-auto max-w-7xl px-6 md:px-12 pb-11 md:pb-14">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={slide.title}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="grid md:grid-cols-[auto_1fr] gap-3 md:gap-8 items-start text-left"
+              >
+                {/* Label + line */}
+                <div className="flex items-center gap-4 md:pt-1">
+                  <span className="text-white text-sm md:text-base font-semibold whitespace-nowrap [text-shadow:0_2px_10px_rgba(0,0,0,0.6)]">
+                    {slide.label}
+                  </span>
+                  <span className="h-px w-10 md:w-20 bg-white/70" />
+                </div>
+
+                {/* Title, description, button */}
+                <div>
+                  <p className="text-white text-xl md:text-2xl font-semibold leading-snug [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
+                    {slide.title}
+                  </p>
+                  <p className="mt-2 md:mt-3 text-white/90 text-sm md:text-base leading-relaxed max-w-3xl line-clamp-2 md:line-clamp-none [text-shadow:0_2px_10px_rgba(0,0,0,0.6)]">
+                    {slide.desc}
+                  </p>
+                  <div className="mt-4 md:mt-5 flex md:justify-end">
+                    <Link
+                      href={slide.href}
+                      className="pointer-events-auto group inline-flex items-center gap-2 border border-white/70 px-5 py-2.5 text-white text-xs md:text-sm font-bold uppercase tracking-[0.2em] backdrop-blur-sm bg-white/5 hover:bg-white hover:text-maroon transition-colors duration-300"
+                    >
+                      {slide.cta}
+                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </motion.div>
+        {/* Slideshow dots — bottom centre */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+          animate={introDone ? { opacity: 1 } : undefined}
+          transition={{ delay: 1.4 }}
+          className="absolute bottom-3 md:bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-2"
         >
-          <span className="text-white/30 text-[12px] tracking-[0.3em] uppercase">Discover</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.8 }}
-          >
-            <ChevronDown size={24} className="text-white/30" />
-          </motion.div>
+          {heroBgs.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActiveHero(i)}
+              aria-label={`Show slide ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-500 ${activeHero === i ? "w-8 bg-white shadow" : "w-1.5 bg-white/70 shadow"
+                }`}
+            />
+          ))}
         </motion.div>
       </section>
 
@@ -462,7 +553,7 @@ export default function GroupLandingPage() {
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { value: 25, suffix: "+", label: "Years of Legacy" },
+              { value: 20, suffix: "+", label: "Years of Legacy" },
               { value: 2, suffix: "", label: "Hotel Properties" },
               { value: 1000, suffix: "+", label: "Happy Guests" },
               { value: 3, suffix: "", label: "Business Verticals" },

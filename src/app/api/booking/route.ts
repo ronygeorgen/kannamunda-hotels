@@ -4,7 +4,7 @@ import nodemailer from 'nodemailer';
 export async function POST(req: Request) {
     try {
         const body = await req.json();
-        const { checkIn, checkOut, room, adults, children, phone, name, email, notes, location } = body;
+        const { checkIn, checkOut, room, adults, children, phone, name, email, notes, location, priceEstimate } = body;
 
         // Note: You must run 'npm install nodemailer' and set these in your .env
         const transporter = nodemailer.createTransport({
@@ -75,6 +75,13 @@ export async function POST(req: Request) {
                                     <div style="font-size: 16px; color: #1a1a1a; font-weight: 500;">${adults} Adults, ${children || 0} Children</div>
                                 </td>
                             </tr>
+                            ${priceEstimate ? `
+                            <tr>
+                                <td colspan="2" style="padding: 15px 0; border-bottom: 1px solid #f0f0f0;">
+                                    <div style="font-size: 11px; font-weight: bold; color: #999; text-transform: uppercase; letter-spacing: 1px;">Price Estimate</div>
+                                    <div style="font-size: 16px; color: #6F2C3A; font-weight: bold; margin-top: 4px;">${String(priceEstimate).replace(/[<>&]/g, "")}</div>
+                                </td>
+                            </tr>` : ''}
                         </table>
 
                         <div style="margin-top: 30px; background-color: #f9f9f9; padding: 25px; border-radius: 8px;">

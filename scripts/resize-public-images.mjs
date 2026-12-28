@@ -1,6 +1,7 @@
 /**
  * Shrink oversized images in /public to web-ready dimensions.
  * Usage: node scripts/resize-public-images.mjs
+ *        node scripts/resize-public-images.mjs --add <source> <public/target.webp>   (add one new image)
  *
  * - Handles .webp and .png (case-insensitive), everywhere under /public
  * - Only touches images whose longest side is larger than MAX_SIDE
@@ -33,6 +34,30 @@ const mb = (bytes) => (bytes / 1024 / 1024).toFixed(1) + " MB";
 
 // Let sharp read the file fully into memory so we can overwrite it afterwards.
 sharp.cache(false);
+
+/**
+ * Add a new image: node scripts/resize-public-images.mjs --add <source> <public/target.webp>
+ * Converts any image (e.g. a PNG export) to web-ready WebP, shrinking it to MAX_SIDE if needed.
+ */
+if (process.argv[2] === "--add") {
+    const [src, dest] = process.argv.slice(3);
+    if (!src || !dest) {
+        console.error("Usage: node scripts/resize-public-images.mjs --add <source> <public/target.webp>");
+        process.exit(1);
+    }
+    const input = fs.readFileSync(src);
+    const meta = await sharp(input).metadata();
+    const output = await sharp(input)
+        .rotate()
+        .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside", withoutEnlargement: true })
+        .webp({ quality: WEBP_QUALITY, effort: 5 })
+        .toBuffer();
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, output);
+    const outMeta = await sharp(output).metadata();
+    console.log(`added  ${dest}  ${meta.width}x${meta.height} ${meta.format} -> ${outMeta.width}x${outMeta.height} webp  ${mb(input.length)} -> ${mb(output.length)}`);
+    process.exit(0);
+}
 
 const files = walk(PUBLIC);
 let before = 0;

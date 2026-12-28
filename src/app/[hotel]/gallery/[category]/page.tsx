@@ -10,6 +10,7 @@ import {
     BedDouble,
     BedSingle,
     Briefcase,
+    RectangleVertical,
     ChevronLeft,
     ChevronRight,
     Coffee,
@@ -29,6 +30,7 @@ import { QuickBookingModal } from "@/components/QuickBookingModal";
 import { GalleryLightbox } from "@/components/GalleryLightbox";
 import {
     getRoomCategoryBySlug,
+    getRoomFeatures,
     getImagesForCategory,
     getRoomOptions,
     galleryReturnKey,
@@ -36,10 +38,11 @@ import {
 } from "@/lib/galleryData";
 import { fadeUp, Reveal, RevealGroup } from "@/components/animations";
 import { cn } from "@/lib/utils";
+import { formatINR, getRoomRate } from "@/lib/roomRates";
 
 const FEATURE_META: Record<RoomFeatureId, { label: string; hint: string; icon: LucideIcon }> = {
     ac: { label: "Air Conditioning", hint: "Cool, climate-controlled stay", icon: Snowflake },
-    "non-ac": { label: "Non AC", hint: "Naturally ventilated double room", icon: Fan },
+    "non-ac": { label: "Non AC", hint: "Naturally ventilated room", icon: Fan },
     tv: { label: "Flat-screen TV", hint: "Entertainment in room", icon: Tv },
     "hot-water": { label: "Hot Water", hint: "24-hour hot water supply", icon: Droplets },
     kettle: { label: "Electric Kettle", hint: "Tea & coffee ready anytime", icon: Coffee },
@@ -50,7 +53,8 @@ const FEATURE_META: Record<RoomFeatureId, { label: string; hint: string; icon: L
     "room-service": { label: "Room Service", hint: "Meals delivered on request", icon: ConciergeBell },
     "double-bed": { label: "Double Bed", hint: "Comfortable double occupancy", icon: BedDouble },
     "single-bed": { label: "Single Bed", hint: "Ideal for solo travellers", icon: BedSingle },
-    "work-desk": { label: "Work Desk", hint: "Space to plan your day", icon: Briefcase },
+    "work-desk": { label: "Work Desk", hint: "Work on your laptop in comfort", icon: Briefcase },
+    "vanity-mirror": { label: "Vanity Mirror", hint: "Get ready with ease", icon: RectangleVertical },
     "premium-furnishings": { label: "Premium Furnishings", hint: "Refined executive finish", icon: Sparkles },
 };
 
@@ -74,6 +78,25 @@ export default function RoomCategoryPage() {
     const [isBookingOpen, setIsBookingOpen] = useState(false);
     const [activeThumb, setActiveThumb] = useState(0);
     const returningToGallery = useRef(false);
+    const thumbStripRef = useRef<HTMLDivElement>(null);
+
+    // Mobile thumbnail strip: keep the selected photo in view (no-op on the desktop grid).
+    useEffect(() => {
+        const strip = thumbStripRef.current;
+        if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+        const thumb = strip.querySelector<HTMLElement>(`[data-thumb="${activeThumb}"]`);
+        if (!thumb) return;
+        const left = thumb.offsetLeft - strip.offsetLeft;
+        const right = left + thumb.offsetWidth;
+        if (left < strip.scrollLeft) strip.scrollTo({ left: left - 4, behavior: "smooth" });
+        else if (right > strip.scrollLeft + strip.clientWidth)
+            strip.scrollTo({ left: right - strip.clientWidth + 4, behavior: "smooth" });
+    }, [activeThumb]);
+
+    const scrollThumbs = (dir: 1 | -1) => {
+        const strip = thumbStripRef.current;
+        if (strip) strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: "smooth" });
+    };
 
     // Open on the photo that was clicked in the gallery (?photo=<src>).
     useEffect(() => {
@@ -116,6 +139,7 @@ export default function RoomCategoryPage() {
 
     const category = info.category;
     const hero = images[activeThumb] ?? images[0];
+    const rate = getRoomRate(hotel.id, category);
 
     const openBook = () => {
         setIsBookingOpen(true);
@@ -209,33 +233,55 @@ export default function RoomCategoryPage() {
                         </Reveal>
 
                         {images.length > 1 && (
-                            <RevealGroup className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-                                {images.map((img, i) => (
-                                    <motion.button
-                                        key={img.src}
-                                        type="button"
-                                        variants={fadeUp}
-                                        onClick={() => {
-                                            setActiveThumb(i);
-                                            setLightboxIndex(i);
-                                        }}
-                                        className={cn(
-                                            "relative aspect-[4/3] overflow-hidden cursor-pointer ring-offset-2 ring-offset-white transition-all",
-                                            activeThumb === i
-                                                ? "ring-2 ring-primary"
-                                                : "opacity-80 hover:opacity-100"
-                                        )}
-                                    >
-                                        <Image
-                                            src={img.src}
-                                            alt={img.alt}
-                                            fill
-                                            className="object-cover"
-                                            sizes="160px"
-                                        />
-                                    </motion.button>
-                                ))}
-                            </RevealGroup>
+                            <div className="relative">
+                                {/* Phones: one sliding row with arrows. Tablet/desktop: grid. */}
+                                <div
+                                    ref={thumbStripRef}
+                                    className="overflow-x-auto no-scrollbar snap-x snap-mandatory p-1 -m-1 sm:overflow-visible"
+                                >
+                                    <div className="flex gap-2.5 sm:grid sm:grid-cols-4">
+                                        {images.map((img, i) => (
+                                            <button
+                                                key={img.src}
+                                                type="button"
+                                                data-thumb={i}
+                                                onClick={() => setActiveThumb(i)}
+                                                aria-label={`Show photo ${i + 1}`}
+                                                className={cn(
+                                                    "relative aspect-[4/3] w-[31%] shrink-0 snap-start sm:w-auto overflow-hidden cursor-pointer ring-offset-2 ring-offset-white transition-all",
+                                                    activeThumb === i
+                                                        ? "ring-2 ring-primary"
+                                                        : "opacity-80 hover:opacity-100"
+                                                )}
+                                            >
+                                                <Image
+                                                    src={img.src}
+                                                    alt={img.alt}
+                                                    fill
+                                                    className="object-cover"
+                                                    sizes="(max-width: 640px) 33vw, 160px"
+                                                />
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollThumbs(-1)}
+                                    aria-label="Previous photos"
+                                    className="sm:hidden absolute left-1 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 shadow-md text-primary flex items-center justify-center"
+                                >
+                                    <ChevronLeft size={18} />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollThumbs(1)}
+                                    aria-label="Next photos"
+                                    className="sm:hidden absolute right-1 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 shadow-md text-primary flex items-center justify-center"
+                                >
+                                    <ChevronRight size={18} />
+                                </button>
+                            </div>
                         )}
                     </div>
 
@@ -249,6 +295,12 @@ export default function RoomCategoryPage() {
                                 {info.title}
                             </h1>
                             <div className="h-[2px] w-14 bg-primary mb-5" />
+                            {rate !== null && (
+                                <p className="mb-5 flex items-baseline gap-2">
+                                    <span className="text-3xl md:text-4xl font-serif text-primary">{formatINR(rate)}</span>
+                                    <span className="text-sm text-gray-500">+ GST / night</span>
+                                </p>
+                            )}
                             <p className="text-gray-500 text-sm md:text-base leading-relaxed font-light">
                                 {info.subtitle}. {info.description}
                             </p>
@@ -282,7 +334,7 @@ export default function RoomCategoryPage() {
                                 In-room features
                             </h2>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {info.features.map((fid) => {
+                                {getRoomFeatures(hotel.id, info).map((fid) => {
                                     const meta = FEATURE_META[fid];
                                     const Icon = meta.icon;
                                     return (
@@ -316,6 +368,12 @@ export default function RoomCategoryPage() {
                                 <h3 className="font-serif text-2xl md:text-3xl mb-3 relative">
                                     Book the {info.title}
                                 </h3>
+                                {rate !== null && (
+                                    <p className="relative mb-3 text-white">
+                                        <span className="text-2xl font-semibold">{formatINR(rate)}</span>
+                                        <span className="text-white/80 text-sm"> + GST / night</span>
+                                    </p>
+                                )}
                                 <p className="text-white/85 text-sm font-light mb-6 relative max-w-sm">
                                     Enquire on WhatsApp with your dates — we&apos;ll confirm availability quickly.
                                 </p>
@@ -341,7 +399,7 @@ export default function RoomCategoryPage() {
                     className="w-full inline-flex items-center justify-center gap-2 bg-primary text-white px-5 py-3.5 text-[13px] font-bold uppercase tracking-widest shadow-lg cursor-pointer"
                 >
                     <ShoppingBag size={15} />
-                    Book This Room
+                    Book This Room{rate !== null ? ` · ${formatINR(rate)} + GST` : ""}
                 </button>
             </div>
 

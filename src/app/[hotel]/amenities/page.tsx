@@ -4,7 +4,7 @@ import { useHotel } from "@/lib/hotelContext";
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Utensils, ConciergeBell, Wifi, Wind, ShieldCheck, Car, Coffee, Tv, ArrowUpSquare } from "lucide-react";
+import { ConciergeBell, Wifi, Wind, ShieldCheck, Car, Coffee, Tv, ArrowUpSquare, Croissant, Clock, Sparkles } from "lucide-react";
 import {
     heroTagline, heroTitle, heroTitlePopup, lineWipe,
     staggerContainer, fadeUp, zoomIn,
@@ -12,22 +12,27 @@ import {
 } from "@/components/animations";
 
 const baseAmenities = [
-    { icon: Utensils, title: "Lounge Bar", desc: "Relax and unwind with premium beverages and snacks." },
+    { icon: Croissant, title: "Breakfast Included", desc: "Start your day right with our complimentary breakfast." },
     { icon: ConciergeBell, title: "Room Service", desc: "Enjoy delicious meals delivered straight to your room." },
     { icon: Wind, title: "A/C & Non-A/C Rooms", desc: "Choose the comfort that perfectly suits your needs." },
     { icon: Wifi, title: "Free High-Speed WiFi", desc: "Stay connected with complimentary internet access." },
     { icon: ShieldCheck, title: "24/7 Security", desc: "Ensuring utmost safety and peace of mind for all guests." },
-    { icon: Car, title: "Ample Parking", desc: "Spacious and secure parking facility for your vehicles." },
-    { icon: Coffee, title: "Breakfast Included", desc: "Start your day right with our complimentary breakfast." },
+    { icon: Car, title: "Free Parking", desc: "Free, spacious and secure parking for your vehicles." },
     { icon: Tv, title: "Flat-Screen TV", desc: "Entertainment options with premium channels in every room." },
+    { icon: Clock, title: "24-Hour Front Desk", desc: "Our team is at the front desk round the clock to help you." },
+    { icon: Sparkles, title: "Daily Housekeeping", desc: "Your room is cleaned and refreshed every day." },
 ];
 
 export default function AmenitiesPage() {
     const hotel = useHotel();
 
-    // Dynamically add Lift Facility for Erattupetta
+    // Erattupetta-only amenities: lift and coffee shop
     const allAmenities = hotel.id === "erattupetta"
-        ? [...baseAmenities, { icon: ArrowUpSquare, title: "Lift Facility", desc: "Modern elevator for effortless access to all floors." }]
+        ? [
+            ...baseAmenities,
+            { icon: ArrowUpSquare, title: "Lift Facility", desc: "Modern elevator for effortless access to all floors." },
+            { icon: Coffee, title: "Coffee Shop", desc: "Freshly brewed coffee, tea and snacks right at the hotel." },
+        ]
         : baseAmenities;
 
     const containerRef = useRef(null);

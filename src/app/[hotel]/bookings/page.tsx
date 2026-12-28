@@ -11,6 +11,8 @@ import {
     fadeUp, Reveal, RevealGroup,
 } from "@/components/animations";
 import { getRoomOptions } from "@/lib/galleryData";
+import { getRoomRate, nightsBetween, priceSummaryText } from "@/lib/roomRates";
+import { BookingPriceSummary } from "@/components/BookingPriceSummary";
 
 export default function BookingPage() {
     const hotel = useHotel();
@@ -32,6 +34,10 @@ export default function BookingPage() {
         notes: "",
         location: hotel.name
     });
+
+    const rate = getRoomRate(hotel.id, formData.room);
+    const nights = nightsBetween(formData.checkIn, formData.checkOut);
+    const priceEstimate = priceSummaryText(rate, nights);
 
     const [countdown, setCountdown] = useState(0);
     const [waMsg, setWaMsg] = useState("");
@@ -80,7 +86,7 @@ export default function BookingPage() {
             const response = await fetch('/api/booking', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({ ...formData, priceEstimate }),
             });
 
             if (response.ok) {
@@ -93,6 +99,7 @@ export default function BookingPage() {
                     `*Check-in:* ${formData.checkIn}`,
                     `*Check-out:* ${formData.checkOut}`,
                     `*Room:* ${formData.room || "Not specified"}`,
+                    priceEstimate ? `*Price:* ${priceEstimate}` : "",
                     `*Adults:* ${formData.adults || "—"} | *Children:* ${formData.children || "0"}`,
                     formData.notes ? `*Notes:* ${formData.notes}` : "",
                 ].filter(Boolean).join("\n");
@@ -245,6 +252,8 @@ export default function BookingPage() {
                                     </div>
                                 </div>
                             </div>
+
+                            <BookingPriceSummary rate={rate} nights={nights} />
 
                             {/* Guests & Phone */}
                             <div className="grid md:grid-cols-3 gap-6">

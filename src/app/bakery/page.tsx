@@ -64,6 +64,17 @@ export default function BakeryPage() {
         "/BAKERY/ABSM-101.webp",
         "/BAKERY/ABSM-102.webp",
         "/BAKERY/ABSM-103.webp",
+        "/BAKERY/bakery-counters.webp",
+        "/BAKERY/bakery-cake-display.webp",
+        "/BAKERY/bakery-cake-showcase.webp",
+        "/BAKERY/bakery-cakes-and-chocolates.webp",
+        "/BAKERY/bakery-cake-shelf.webp",
+        "/BAKERY/bakery-doll-cake.webp",
+        "/BAKERY/bakery-birthday-cake.webp",
+        "/BAKERY/bakery-pink-cake.webp",
+        "/BAKERY/bakery-chocolate-cake.webp",
+        "/BAKERY/bakery-green-cake.webp",
+        "/BAKERY/bakery-yellow-cake.webp",
     ];
 
     const showPrev = () =>
@@ -89,7 +100,7 @@ export default function BakeryPage() {
             <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
                 <motion.div style={{ y }} className="absolute inset-0 z-0">
                     <Image
-                        src="/landing-page/Bakery/Bakery-demo.webp"
+                        src="/BAKERY/ABSM-102.webp"
                         alt="Kannamundayil Bakes"
                         fill
                         className="object-cover object-center"
@@ -265,7 +276,7 @@ export default function BakeryPage() {
                         >
                             <div className="absolute inset-0 border border-orange-600/20 z-0 translate-x-4 translate-y-4 rounded-2xl" />
                             <Image
-                                src="/landing-page/Bakery/Bakery-demo.webp"
+                                src="/BAKERY/ABSM-101.webp"
                                 alt="Fresh Bakes"
                                 fill
                                 className="object-cover rounded-2xl"
@@ -297,16 +308,16 @@ export default function BakeryPage() {
                         />
                     </motion.div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="flex flex-wrap justify-center gap-6">
                         {galleryImages.map((src, i) => (
                             <motion.div
                                 key={src}
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
-                                transition={{ delay: i * 0.1, duration: 0.6 }}
+                                transition={{ delay: (i % 4) * 0.1, duration: 0.6 }}
                                 onClick={() => setSelectedIndex(i)}
-                                className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-cream-deep border border-cream-deep cursor-zoom-in"
+                                className="group relative w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] aspect-[4/5] overflow-hidden rounded-2xl bg-cream-deep border border-cream-deep cursor-zoom-in"
                             >
                                 <Image
                                     src={src}

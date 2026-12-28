@@ -22,19 +22,23 @@ const services = [
     {
         icon: TrendingUp,
         title: "Competitive Rates",
-        desc: "We offer among the best per-gram rates in the district, ensuring you get maximum value for your gold assets.",
+        desc: "We offer among the best per-gram rates in the district with no hidden charges, ensuring you get maximum value for your gold assets.",
     },
     {
         icon: Clock,
         title: "Instant Process",
         desc: "Loan disbursed within minutes. No lengthy paperwork, no wait times — walk in, get assessed, walk out with funds.",
     },
+    {
+        icon: Users,
+        title: "Customer Relationship",
+        desc: "Experienced staff with a fully computerised branch.",
+    },
 ];
 
 const stats = [
-    { value: "25+", label: "Years of Trust" },
-    { value: "₹Cr+", label: "Disbursed in Loans" },
-    { value: "1000+", label: "Happy Customers" },
+    { value: "20+", label: "Years of Trust" },
+    { value: "10K+", label: "Happy Customers" },
     { value: "24/7", label: "Customer Support" },
 ];
 
@@ -70,12 +74,12 @@ export default function FinancePage() {
     const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
     const galleryItems = [
-        { title: "Gold Appraisal", tag: "Process", src: "/landing-page/Finance/Finance-gold-demo.webp" },
-        { title: "Secure Vaults", tag: "Security", src: "/landing-page/Finance/Finance-gold-demo.webp" },
-        { title: "Modern Facilities", tag: "Interior", src: "/landing-page/Finance/Finance-gold-demo.webp" },
-        { title: "Customer Interaction", tag: "Service", src: "/landing-page/Finance/Finance-gold-demo.webp" },
-        { title: "Financial Consultation", tag: "Expertise", src: "/landing-page/Finance/Finance-gold-demo.webp" },
-        { title: "Trust & Growth", tag: "Legacy", src: "/landing-page/Finance/Finance-gold-demo.webp" },
+        { title: "Erattupetta Branch", tag: "Branch", src: "/landing-page/Finance/gold-loan-erattupetta-branch.webp" },
+        { title: "Customer Counter", tag: "Interior", src: "/landing-page/Finance/gold-loan-counter.webp" },
+        { title: "Branch Interior", tag: "Interior", src: "/landing-page/Finance/gold-loan-branch-interior.webp" },
+        { title: "Grand Inauguration", tag: "Milestone", src: "/landing-page/Finance/gold-loan-inauguration-ribbon.webp" },
+        { title: "Opening Day", tag: "Milestone", src: "/landing-page/Finance/gold-loan-opening-day.webp" },
+        { title: "Inauguration Ceremony", tag: "Legacy", src: "/landing-page/Finance/gold-loan-inauguration-ceremony.webp" },
     ];
 
     const showPrev = () =>
@@ -101,8 +105,8 @@ export default function FinancePage() {
             <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
                 <motion.div style={{ y }} className="absolute inset-0 z-0">
                     <Image
-                        src="/landing-page/Finance/Finance-gold-demo.webp"
-                        alt="Kannamundayil Gold Loan"
+                        src="/landing-page/Finance/gold-loan-office-swarnapanayam.webp"
+                        alt="Kannamundayil Gold Loan office"
                         fill
                         className="object-cover object-center"
                         priority
@@ -158,7 +162,7 @@ export default function FinancePage() {
                         transition={{ delay: 0.8, duration: 0.8 }}
                         className="text-white/70 text-lg md:text-xl font-light max-w-2xl mx-auto mb-10"
                     >
-                        Trusted Gold Loan & Financial Services across Kottayam district — 25+ years of financial excellence.
+                        Trusted gold loan services across Erattupetta, Kottayam District — 20+ years of financial excellence.
                     </motion.p>
 
                     <motion.div
@@ -187,7 +191,7 @@ export default function FinancePage() {
             {/* ── STATS ── */}
             <section className="bg-amber-50 border-y border-amber-100 py-16">
                 <div className="container mx-auto px-6 max-w-5xl">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div className="grid grid-cols-3 gap-4 md:gap-8 text-center">
                         {stats.map((stat, i) => (
                             <motion.div
                                 key={i}
@@ -196,8 +200,8 @@ export default function FinancePage() {
                                 viewport={{ once: true }}
                                 transition={{ delay: i * 0.1, duration: 0.6 }}
                             >
-                                <p className="text-4xl md:text-5xl font-serif font-semibold text-amber-700 mb-2">{stat.value}</p>
-                                <p className="text-ink/70 font-bold text-xs tracking-[0.2em] uppercase">{stat.label}</p>
+                                <p className="text-3xl sm:text-4xl md:text-5xl font-serif font-semibold text-amber-700 mb-2">{stat.value}</p>
+                                <p className="text-ink/70 font-bold text-[11px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] uppercase">{stat.label}</p>
                             </motion.div>
                         ))}
                     </div>
@@ -225,7 +229,7 @@ export default function FinancePage() {
                         />
                     </motion.div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="flex flex-wrap justify-center gap-6">
                         {services.map((svc, i) => (
                             <motion.div
                                 key={i}
@@ -233,7 +237,7 @@ export default function FinancePage() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: i * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                                className="bg-white border border-cream-deep rounded-xl shadow-sm border-t-4 border-t-amber-600/50 hover:border-t-amber-600 p-10 group hover:shadow-xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center"
+                                className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-white border border-cream-deep rounded-xl shadow-sm border-t-4 border-t-amber-600/50 hover:border-t-amber-600 p-10 group hover:shadow-xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center"
                             >
                                 <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center mb-6 group-hover:bg-amber-600/20 transition-colors duration-500">
                                     <svc.icon size={28} className="text-amber-600" />
@@ -261,8 +265,8 @@ export default function FinancePage() {
                         >
                             <div className="absolute inset-0 border border-amber-600/20 z-0 translate-x-4 translate-y-4 rounded-2xl" />
                             <Image
-                                src="/landing-page/Finance/Finance-gold-demo.webp"
-                                alt="Kannamundayil Gold Loan"
+                                src="/landing-page/Finance/gold-loan-head-office.webp"
+                                alt="Kannamundayil Gold Loan head office"
                                 fill
                                 className="object-cover rounded-2xl"
                             />
@@ -282,7 +286,7 @@ export default function FinancePage() {
                             </h2>
                             <div className="h-[2px] w-16 bg-amber-600 mb-8" />
                             <p className="text-ink/80 text-lg leading-relaxed font-light mb-6">
-                                Kannamundayil Gold Loan has been a cornerstone of financial services in Kottayam district for over two decades. With fully computerized branches and a commitment to transparency, we have grown into one of the most trusted gold loan providers in the region.
+                                Kannamundayil Gold Loan has been a cornerstone of financial services in Erattupetta, Kottayam district, for over two decades. With fully computerized branches and a commitment to transparency, we have grown into one of the most trusted gold loan providers in the region.
                             </p>
                             <p className="text-ink/75 text-lg leading-relaxed font-light mb-10">
                                 our experienced professionals and modern systems ensure you get the best value for your gold with minimal formalities and maximum speed.

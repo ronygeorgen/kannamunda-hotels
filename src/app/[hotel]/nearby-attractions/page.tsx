@@ -3,10 +3,11 @@ import { useHotel } from "@/lib/hotelContext";
 
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { MapPin, Navigation, ArrowUpRight, ChevronDown } from "lucide-react";
+import { MapPin, Navigation, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { heroTagline, heroTitlePopup, lineWipe, Reveal } from "@/components/animations";
+import { ATTRACTION_INFO } from "@/lib/attractionsInfo";
 
 interface AttractionPlace {
     name: string;
@@ -19,9 +20,6 @@ interface AttractionSection {
     accent: string;
     places: AttractionPlace[];
 }
-
-/** Descriptions longer than this get a "Read more" toggle. */
-const LONG_DESC_CHARS = 110;
 
 /** "Within 10 km" -> "10 km" for the compact journey-line labels. */
 const shortDistance = (distance: string) => distance.replace(/^Within\s+/i, "");
@@ -111,67 +109,88 @@ function DistanceJourney({
     );
 }
 
-function AttractionCard({ place, index }: { place: AttractionPlace; index: number }) {
-    const [expanded, setExpanded] = useState(false);
-    const isLong = place.desc.length > LONG_DESC_CHARS;
+/** Place name on the page -> key in ATTRACTION_INFO. */
+const PLACE_KEY: Record<string, string> = {
+    "Aruvithura Church": "aruvithura-church",
+    "Poonjar Palace": "poonjar-palace",
+    "Nadukani Viewpoint": "nadukani",
+    "Aruvikachal Waterfalls": "aruvikachal",
+    "Marmala Waterfalls": "marmala-waterfalls",
+    "Meadows": "vagamon-meadows",
+    "Boating": "vagamon-lake",
+    "Adventure Park": "vagamon-adventure-park",
+    "Kottathavalam": "kottathavalam",
+    "Vazhikkadavu": "vazhikkadavu",
+    "Ilaveezhapoonchira": "ilaveezhapoonchira",
+    "Vagamon": "vagamon",
+    "Illikkal Kallu": "illikkal-kallu",
+    "Kurishumala, Vazhikkadavu": "kurishumala",
+    "Thangal Para, Vazhikkadavu": "thangal-para",
+    "Murugan Mala, Vazhikkadavu": "murugan-mala",
+    "Vagamon Pine Forest": "vagamon-pine-forest",
+    "Kuttikkanam": "kuttikkanam",
+    "Panchalimedu, Kuttikkanam": "panchalimedu",
+    "Parunthumpara, Kuttikkanam": "parunthumpara",
+};
+
+function AttractionRow({ place, index }: { place: AttractionPlace; index: number }) {
+    const info = ATTRACTION_INFO[PLACE_KEY[place.name]];
+    const essay = info?.essay ?? [place.desc];
+    const imageRight = index % 2 === 1;
     const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name}, Kottayam, Kerala`)}`;
 
     return (
         <motion.article
-            layout
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative flex flex-col w-full sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-1.75rem)/2)] lg:w-[calc((100%-3.5rem)/3)] bg-white rounded-2xl border border-cream-deep p-7 md:p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-[box-shadow,transform] duration-500 overflow-hidden"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="grid md:grid-cols-2 gap-8 md:gap-14 lg:gap-20 items-center"
         >
-            {/* Accent bar that sweeps in on hover */}
-            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary to-maroon-light origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
-
-            <div className="flex items-start justify-between gap-4 mb-6">
-                <span className="font-serif text-5xl leading-none text-primary/20 group-hover:text-primary/40 transition-colors duration-500 select-none">
-                    {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-maroon-light text-maroon-dark px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+            {/* Photo */}
+            <div className={cn("group relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl bg-maroon-light/40", imageRight && "md:order-last")}>
+                {info?.image ? (
+                    <Image
+                        src={info.image}
+                        alt={place.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                        style={{ objectPosition: info.imagePosition ?? "center" }}
+                    />
+                ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-maroon to-maroon-dark text-white text-center px-8">
+                        <MapPin className="w-10 h-10 text-white/70" />
+                        <span className="font-serif text-2xl md:text-3xl">{place.name}</span>
+                    </div>
+                )}
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 text-maroon-dark px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider shadow">
                     <Navigation className="w-3.5 h-3.5" />
                     {place.km}
                 </span>
             </div>
 
-            <h3
-                title={place.name}
-                className="text-xl md:text-[1.35rem] font-bold text-ink truncate mb-3 group-hover:text-primary transition-colors duration-300"
-            >
-                {place.name}
-            </h3>
-
-            <p className={cn("text-ink/75 leading-relaxed", !expanded && "line-clamp-3")}>{place.desc}</p>
-
-            <div className="mt-auto pt-6">
-                <div className="flex items-center justify-between gap-4 pt-5 border-t border-cream-deep">
-                    {isLong ? (
-                        <button
-                            type="button"
-                            onClick={() => setExpanded((v) => !v)}
-                            aria-expanded={expanded}
-                            className="inline-flex items-center gap-1 text-sm font-bold text-ink/70 hover:text-primary transition-colors cursor-pointer"
-                        >
-                            {expanded ? "Show less" : "Read more"}
-                            <ChevronDown className={cn("w-4 h-4 transition-transform duration-300", expanded && "rotate-180")} />
-                        </button>
-                    ) : (
-                        <span />
-                    )}
-                    <a
-                        href={mapUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-maroon-dark transition-colors"
-                    >
-                        View on map
-                        <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
+            {/* Text */}
+            <div>
+                <span className="font-serif text-5xl md:text-6xl leading-none text-primary/20 select-none">
+                    {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-3xl md:text-4xl font-serif text-ink mt-2 mb-4">{place.name}</h3>
+                <div className="h-[2px] w-14 bg-primary mb-6" />
+                <div className="space-y-4 text-ink/75 text-base md:text-lg leading-relaxed">
+                    {essay.map((para, i) => (
+                        <p key={i}>{para}</p>
+                    ))}
                 </div>
+                <a
+                    href={mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/map inline-flex items-center gap-1.5 mt-7 text-sm font-bold uppercase tracking-wider text-primary hover:text-maroon-dark transition-colors"
+                >
+                    View on map
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/map:translate-x-0.5 group-hover/map:-translate-y-0.5" />
+                </a>
             </div>
         </motion.article>
     );
@@ -316,10 +335,10 @@ export default function NearbyAttractionsPage() {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.25 }}
-                            className="flex flex-wrap justify-center items-start gap-6 md:gap-7"
+                            className="flex flex-col gap-20 md:gap-28"
                         >
                             {activeSection.places.map((place, i) => (
-                                <AttractionCard key={`${activeSection.distance}-${place.name}`} place={place} index={i} />
+                                <AttractionRow key={`${activeSection.distance}-${place.name}`} place={place} index={i} />
                             ))}
                         </motion.div>
                     </AnimatePresence>

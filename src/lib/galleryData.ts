@@ -1,7 +1,7 @@
 export type RoomCategory =
     | "Deluxe room"
     | "Executive room"
-    | "Single Room"
+    | "Non AC Single Room"
     | "Standard room"
     | "non AC double room"
     | null;
@@ -85,6 +85,15 @@ function buildErattupettaGallery(): GallerySection[] {
             ]),
         },
         {
+            id: "executive-room",
+            label: "Executive room",
+            images: bathroomsLast(files(e + "/erattupetta-executive-room", "Executive room", "Executive room", [
+                "ABSM-15.webp", "ABSM-16.webp", "ABSM-17.webp", "ABSM-18.webp",
+                "ABSM-19.webp", "ABSM-20.webp", "ABSM-21.webp", "ABSM-22.webp",
+                "ABSM-1-bathroom.webp", "ABSM-2-bathroom.webp", "DSC01331e-bathroom.webp",
+            ])),
+        },
+        {
             id: "deluxe-room",
             label: "Deluxe room",
             images: bathroomsLast([
@@ -108,22 +117,6 @@ function buildErattupettaGallery(): GallerySection[] {
             ]),
         },
         {
-            id: "executive-room",
-            label: "Executive room",
-            images: bathroomsLast(files(e + "/erattupetta-executive-room", "Executive room", "Executive room", [
-                "ABSM-15.webp", "ABSM-16.webp", "ABSM-17.webp", "ABSM-18.webp",
-                "ABSM-19.webp", "ABSM-20.webp", "ABSM-21.webp", "ABSM-22.webp",
-                "ABSM-1-bathroom.webp", "ABSM-2-bathroom.webp", "DSC01331e-bathroom.webp",
-            ])),
-        },
-        {
-            id: "single-room",
-            label: "Single Room",
-            images: bathroomsLast(files(e + "/erattupetta-single-room/ROOM6", "Single Room", "Single Room", [
-                "ABSM-30.webp", "ABSM-31.webp", "ABSM-32.webp", "ABSM-33-bathroom.webp",
-            ])),
-        },
-        {
             id: "standard-room",
             label: "Standard room",
             images: bathroomsLast(files(e + "/erattupetta-standard-room/ROOM8", "Standard room", "Standard room", [...room8])),
@@ -132,6 +125,13 @@ function buildErattupettaGallery(): GallerySection[] {
             id: "non-ac-double-room",
             label: "non AC double room",
             images: bathroomsLast(files(e + "/erattupetta-non-ac-double-room/ROOM8", "non AC double room", "non AC double room", [...room8])),
+        },
+        {
+            id: "non-ac-single-room",
+            label: "Non AC Single Room",
+            images: bathroomsLast(files(e + "/erattupetta-single-room/ROOM6", "Non AC Single Room", "Non AC Single Room", [
+                "ABSM-30.webp", "ABSM-31.webp", "ABSM-32.webp", "ABSM-33-bathroom.webp",
+            ])),
         },
         {
             id: "extra-bathroom",
@@ -218,11 +218,11 @@ export function flattenGalleryImages(sections: GallerySection[]): GalleryImage[]
 }
 
 export const ERATTUPETTA_ROOM_OPTIONS = [
-    "Deluxe room",
     "Executive room",
-    "Single Room",
+    "Deluxe room",
     "Standard room",
     "non AC double room",
+    "Non AC Single Room",
 ] as const;
 
 export const POONJAR_ROOM_OPTIONS = [
@@ -249,6 +249,7 @@ export type RoomFeatureId =
     | "double-bed"
     | "single-bed"
     | "work-desk"
+    | "vanity-mirror"
     | "premium-furnishings";
 
 export interface RoomCategoryInfo {
@@ -271,6 +272,8 @@ const SHARED_ROOM_FEATURES: RoomFeatureId[] = [
     "private-bath",
     "towels",
     "room-service",
+    "work-desk",
+    "vanity-mirror",
 ];
 
 const ROOM_CATEGORY_INFO: Record<Exclude<RoomCategory, null>, RoomCategoryInfo> = {
@@ -282,7 +285,7 @@ const ROOM_CATEGORY_INFO: Record<Exclude<RoomCategory, null>, RoomCategoryInfo> 
         description:
             "A well-appointed deluxe stay with air conditioning, entertainment, and thoughtful in-room comforts for a restful visit.",
         isAc: true,
-        features: ["ac", "double-bed", ...SHARED_ROOM_FEATURES, "work-desk"],
+        features: ["ac", "double-bed", ...SHARED_ROOM_FEATURES],
     },
     "Executive room": {
         category: "Executive room",
@@ -292,17 +295,17 @@ const ROOM_CATEGORY_INFO: Record<Exclude<RoomCategory, null>, RoomCategoryInfo> 
         description:
             "Our executive rooms offer a more premium layout with air conditioning and the full set of comforts for business or leisure.",
         isAc: true,
-        features: ["ac", "double-bed", ...SHARED_ROOM_FEATURES, "work-desk", "premium-furnishings"],
+        features: ["ac", "double-bed", ...SHARED_ROOM_FEATURES, "premium-furnishings"],
     },
-    "Single Room": {
-        category: "Single Room",
-        slug: "single-room",
-        title: "Single Room",
+    "Non AC Single Room": {
+        category: "Non AC Single Room",
+        slug: "non-ac-single-room",
+        title: "Non AC Single Room",
         subtitle: "Ideal for the solo traveller",
         description:
-            "A cosy air-conditioned single room with essential comforts — TV, hot water, kettle, and more — sized for one guest.",
-        isAc: true,
-        features: ["ac", "single-bed", ...SHARED_ROOM_FEATURES],
+            "A cosy single room without AC, still equipped with TV, hot water, kettle, WiFi, and a private bathroom, sized for one guest.",
+        isAc: false,
+        features: ["non-ac", "single-bed", ...SHARED_ROOM_FEATURES],
     },
     "Standard room": {
         category: "Standard room",
@@ -328,6 +331,19 @@ const ROOM_CATEGORY_INFO: Record<Exclude<RoomCategory, null>, RoomCategoryInfo> 
 
 export function categoryToSlug(category: Exclude<RoomCategory, null>): string {
     return ROOM_CATEGORY_INFO[category].slug;
+}
+
+/** Features a room has at a specific hotel; some hotels lack a shared feature. */
+const HOTEL_MISSING_FEATURES: Partial<Record<"erattupetta" | "poonjar", Partial<Record<Exclude<RoomCategory, null>, RoomFeatureId[]>>>> = {
+    poonjar: {
+        "Standard room": ["hot-water"],
+        "non AC double room": ["hot-water"],
+    },
+};
+
+export function getRoomFeatures(hotelId: "erattupetta" | "poonjar", info: RoomCategoryInfo): RoomFeatureId[] {
+    const missing = HOTEL_MISSING_FEATURES[hotelId]?.[info.category] ?? [];
+    return info.features.filter((f) => !missing.includes(f));
 }
 
 export function getRoomCategoryBySlug(slug: string): RoomCategoryInfo | null {

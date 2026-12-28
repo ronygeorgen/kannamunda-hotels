@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useIntroFinished } from "@/components/IntroSplash";
 
 interface NavItem {
     name: string;
@@ -47,8 +48,8 @@ const rootNavItems: NavItem[] = [
         name: "Hotels",
         href: "#",
         items: [
-            { name: "Hotel-Erattupetta", href: "/erattupetta-hotel" },
-            { name: "Hotel-Poonjar", href: "/poonjar-hotel" }
+            { name: "Kannamundayil Residency Erattupetta", href: "/erattupetta-hotel" },
+            { name: "Kannamundayil Residency Poonjar", href: "/poonjar-hotel" }
         ]
     },
     { name: "Finance", href: "/finance" },
@@ -62,6 +63,8 @@ export function Navbar() {
     const [isSwitcherOpen, setIsSwitcherOpen] = React.useState(false);
     const pathname = usePathname();
     const activeHotel = useActiveHotel();
+    const introFinished = useIntroFinished();
+    const hideLogoForIntro = pathname === "/" && !introFinished;
 
     React.useEffect(() => {
         const handleScroll = () => {
@@ -115,9 +118,12 @@ export function Navbar() {
                         <div className="flex-shrink-0 z-50">
                             <Link href="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
                                 <div
+                                    data-nav-logo
                                     className={cn(
                                         "h-12 w-12 rounded-3xl overflow-hidden flex-shrink-0",
-                                        isTransparent ? "drop-shadow-md" : ""
+                                        isTransparent ? "drop-shadow-md" : "",
+                                        // Hidden while the home intro's logo is flying in to take this spot
+                                        hideLogoForIntro ? "opacity-0" : "opacity-100"
                                     )}
                                 >
                                     <Image

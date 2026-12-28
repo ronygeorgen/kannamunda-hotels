@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useCallback } from "react";
 import { motion, useScroll, useTransform, AnimatePresence, useMotionValue } from "framer-motion";
-import { Wifi, ShieldCheck, Car, Wind, ArrowRight, RotateCcw, Compass, MapPin, ArrowUpSquare } from "lucide-react";
+import { Wifi, ShieldCheck, Car, Wind, ArrowRight, RotateCcw, Compass, MapPin, ArrowUpSquare, Coffee } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useHotel } from "@/lib/hotelContext";
 import {
@@ -19,7 +19,7 @@ const baseAmenities = [
     { icon: Wind, title: "A/C & Non-A/C Rooms", desc: "Choose the comfort that suits your needs." },
     { icon: Wifi, title: "Free High-Speed WiFi", desc: "Stay connected with complimentary access." },
     { icon: ShieldCheck, title: "24/7 Security", desc: "Ensuring utmost safety for all our guests." },
-    { icon: Car, title: "Ample Parking", desc: "Spacious parking facility for your vehicles." },
+    { icon: Car, title: "Free Parking", desc: "Free, spacious parking for your vehicles." },
 ];
 
 const AmenitiesShowcase = ({ amenities, href }: { amenities: typeof baseAmenities; href: string }) => (
@@ -238,9 +238,13 @@ export default function HotelHomePage() {
         }
     }, [activePortalIndex, router, portalItems]);
 
-    // Compute amenities dynamically to show Lift Facility for Erattupetta
+    // Erattupetta-only extras: lift and coffee shop
     const amenities = hotel.id === "erattupetta"
-        ? [...baseAmenities, { icon: ArrowUpSquare, title: "Lift Facility", desc: "Modern elevator for easy access between floors." }]
+        ? [
+            ...baseAmenities,
+            { icon: ArrowUpSquare, title: "Lift Facility", desc: "Modern elevator for easy access between floors." },
+            { icon: Coffee, title: "Coffee Shop", desc: "Freshly brewed coffee, tea and snacks at the hotel." },
+        ]
         : baseAmenities;
 
     return (
@@ -248,7 +252,7 @@ export default function HotelHomePage() {
 
 
             {/* ───── HERO ───── */}
-            <section ref={containerRef} className="relative h-svh min-h-[600px] flex items-end overflow-hidden">
+            <section ref={containerRef} className="relative h-svh min-h-[600px] flex items-end overflow-hidden bg-[#2a2124]">
                 <motion.div
                     style={{ y }}
                     initial={{ scale: 1.08 }}
@@ -299,11 +303,11 @@ export default function HotelHomePage() {
 
                             <motion.h1
                                 variants={fadeUp}
-                                className="font-serif font-light text-white text-5xl sm:text-6xl md:text-8xl leading-[1.02] tracking-tight"
+                                className="font-[family-name:var(--font-playfair)] font-normal text-white text-5xl sm:text-6xl md:text-8xl leading-[1.05] tracking-tight"
                             >
                                 A quiet haven
                                 <br />
-                                <span className="italic text-white/85">in {hotel.name}.</span>
+                                <span className="font-[family-name:var(--font-playfair)] italic text-white/85">in {hotel.name}.</span>
                             </motion.h1>
 
                             <motion.p
