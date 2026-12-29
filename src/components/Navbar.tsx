@@ -158,8 +158,8 @@ export function Navbar() {
                                     <div className="bg-white rounded-xl shadow-2xl border border-cream-deep overflow-hidden min-w-[220px] py-2">
                                         {[
                                             { name: "Main Page", href: "/" },
-                                            { name: "Erattupetta Hotel", href: "/erattupetta-hotel" },
-                                            { name: "Poonjar Hotel", href: "/poonjar-hotel" },
+                                            { name: "Kannamundayil Residency Erattupetta", href: "/erattupetta-hotel" },
+                                            { name: "Kannamundayil Residency Poonjar", href: "/poonjar-hotel" },
                                             { name: "Finance", href: "/finance" },
                                             { name: "Bakery", href: "/bakery" },
                                         ].map((branch) => (
@@ -293,8 +293,8 @@ export function Navbar() {
                                 <div className="flex flex-col gap-2">
                                     {[
                                         { name: "Main Home", href: "/" },
-                                        { name: "Erattupetta Hotel", href: "/erattupetta-hotel" },
-                                        { name: "Poonjar Hotel", href: "/poonjar-hotel" },
+                                        { name: "Kannamundayil Residency Erattupetta", href: "/erattupetta-hotel" },
+                                        { name: "Kannamundayil Residency Poonjar", href: "/poonjar-hotel" },
                                         { name: "Finance", href: "/finance" },
                                         { name: "Bakery", href: "/bakery" },
                                         { name: "Contact Us", href: "/contact" },
