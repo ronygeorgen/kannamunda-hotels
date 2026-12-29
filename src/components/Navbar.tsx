@@ -150,7 +150,7 @@ export function Navbar() {
                                     {pathname === "/finance" ? "Finance" :
                                         pathname === "/bakery" ? "Bakery" :
                                             pathname === "/contact" ? "Contact" :
-                                                activeHotel ? `${activeHotel.name} Hotel` : "Main Page"}
+                                                activeHotel ? `Residency ${activeHotel.name}` : "Main Page"}
                                     <ChevronDown className="w-3 h-3" />
                                 </button>
 
